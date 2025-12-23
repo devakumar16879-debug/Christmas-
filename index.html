@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi" prefix="og: http://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- 🔥 WHATSAPP PREVIEW SETTINGS 🔥 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="🎄 आपके लिए एक सरप्राइज! 🎁">
+    <meta property="og:description" content="जल्दी यहाँ क्लिक करें और अपना क्रिसमस कार्ड देखें! ✨">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1512474932049-78ac69ede12c?q=80&w=800&auto=format&fit=crop">
+    
+    <title>Merry Christmas</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Styles --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #020024, #090979, #00d4ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            /* Ads ke liye jagah banayi */
+            padding-top: 60px; 
+            padding-bottom: 60px;
+        }
+
+        .snow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://cdnjs.cloudflare.com/ajax/libs/file-uploader/1.0.0/snow-overlay.png');
+            opacity: 0.2; pointer-events: none; animation: snow 10s linear infinite; z-index: 1;
+        }
+        @keyframes snow { 0% { background-position: 0 0; } 100% { background-position: 0 500px; } }
+
+        /* --- AD CONTAINERS (Top & Bottom) --- */
+        .ad-container {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 50px; /* Ad Height */
+            background: rgba(0, 0, 0, 0.8); /* Black bg for ad visibility */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Sabse upar dikhega */
+        }
+
+        .top-ad { top: 0; border-bottom: 1px solid #FFD700; }
+        .bottom-ad { bottom: 0; border-top: 1px solid #FFD700; }
+
+        /* --- Main Card --- */
+        .card {
+            position: relative; z-index: 10;
+            width: 90%; max-width: 420px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            /* Animation */
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        .header-img {
+            width: 100%; height: 220px; object-fit: cover;
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .content { padding: 15px 20px; text-align: center; color: white; }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem; color: #FFD700;
+            text-shadow: 2px 2px 4px #000;
+            margin-bottom: 5px;
+        }
+
+        .text-msg {
+            font-size: 0.9rem; line-height: 1.5; color: #f0f0f0;
+            margin-bottom: 15px; background: rgba(0,0,0,0.2);
+            padding: 10px; border-radius: 10px;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem; color: #ff4b2b;
+            text-shadow: 0 0 10px rgba(255,255,255,0.8);
+            display: block; margin: 5px 0;
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow { from { text-shadow: 0 0 10px white; } to { text-shadow: 0 0 20px #FFD700; } }
+
+        /* Inputs & Buttons */
+        input {
+            width: 100%; padding: 12px; border-radius: 30px; border: none;
+            text-align: center; margin-bottom: 10px; font-size: 1rem;
+        }
+
+        .btn {
+            width: 100%; padding: 12px; border: none; border-radius: 30px;
+            font-size: 1rem; font-weight: bold; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+            margin-top: 10px; transition: 0.3s;
+        }
+        
+        .btn-create { background: #FFD700; color: #000; }
+        .btn-share { background: #25D366; color: white; display: none; }
+        .btn-new { background: white; color: #333; display: none; }
+
+        .hidden { display: none; }
+        
+        /* Error Box */
+        #error-msg {
+            background: red; color: white; padding: 10px;
+            font-size: 0.8rem; display: none; margin-bottom: 10px; border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 🟢 TOP AD UNIT (Start) 🟢 -->
+    <div class="ad-container top-ad">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '2e685d258df5321a95bc8af707545317',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/2e685d258df5321a95bc8af707545317/invoke.js"></script>
+    </div>
+    <!-- 🔴 TOP AD UNIT (End) 🔴 -->
+
+
+    <div class="snow"></div>
+    <audio id="bg-audio" loop><source src="song.mp3" type="audio/mpeg"></audio>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1512474932049-78ac69ede12c?q=80&w=800&auto=format&fit=crop" class="header-img">
+        
+        <div class="content">
+            <h1>Merry Christmas</h1>
+            
+            <div class="text-msg">
+                "खुशियों का यह त्योहार,<br>लाए आपके जीवन में बहार!<br>सांता क्लॉस का मिले प्यार,<br>मुबारक हो आपको क्रिसमस का त्योहार!"
+            </div>
+
+            <!-- Link Error Check -->
+            <div id="error-msg">⚠️ कृपया इस वेबसाइट को Publish/Host करें, वरना लिंक और Ads काम नहीं करेंगे!</div>
+
+            <!-- Signature Area -->
+            <div id="sign-area" class="hidden">
+                <small>Wishing You:</small>
+                <span class="signature" id="display-name">Rohit</span>
+            </div>
+
+            <!-- Creator Section -->
+            <div id="create-sec">
+                <input type="text" id="nameInput" placeholder="अपना नाम लिखें...">
+                <button class="btn btn-create" onclick="generate()">
+                    <i class="fas fa-magic"></i> कार्ड बनाएँ
+                </button>
+            </div>
+
+            <!-- Share Section -->
+            <button class="btn btn-share" id="shareBtn" onclick="shareToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> दोस्तों को भेजें
+            </button>
+
+            <!-- Receiver Section -->
+            <button class="btn btn-new" id="newBtn" onclick="makeNew()">
+                <i class="fas fa-plus-circle"></i> अपना खुद का कार्ड बनाएँ
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- 🟢 BOTTOM AD UNIT (Start) 🟢 -->
+    <div class="ad-container bottom-ad">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '2e685d258df5321a95bc8af707545317',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/2e685d258df5321a95bc8af707545317/invoke.js"></script>
+    </div>
+    <!-- 🔴 BOTTOM AD UNIT (End) 🔴 -->
+
+
+    <script>
+        // --- 1. Check if running on Local File ---
+        if (window.location.protocol === 'file:') {
+            document.getElementById('error-msg').style.display = 'block';
+            alert("⚠️ Ads दिखने के लिए साइट को Publish करना जरूरी है!");
+        }
+
+        // --- 2. Main Logic ---
+        let myName = "";
+        const audio = document.getElementById('bg-audio');
+
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const sender = params.get('n');
+
+            if(sender) {
+                // View Mode
+                document.getElementById('create-sec').style.display = 'none';
+                document.getElementById('sign-area').style.display = 'block';
+                document.getElementById('display-name').innerText = decodeURIComponent(sender);
+                document.getElementById('newBtn').style.display = 'flex';
+            }
+            
+            // Audio Play on Click
+            document.body.addEventListener('click', () => { audio.play(); }, { once: true });
+        }
+
+        function generate() {
+            const name = document.getElementById('nameInput').value.trim();
+            if(!name) { alert("नाम लिखें!"); return; }
+            
+            myName = name;
+            document.getElementById('create-sec').style.display = 'none';
+            document.getElementById('sign-area').style.display = 'block';
+            document.getElementById('display-name').innerText = name;
+            document.getElementById('shareBtn').style.display = 'flex';
+            audio.play();
+        }
+
+        async function shareToWhatsApp() {
+            if (window.location.protocol === 'file:') {
+                alert("❌ लिंक शेयर नहीं होगा!\n\nपहले वेबसाइट को Publish करें।");
+                return;
+            }
+
+            // Generate Live Link
+            const baseUrl = window.location.href.split('?')[0];
+            const finalLink = `${baseUrl}?n=${encodeURIComponent(myName)}`;
+            
+            const msg = `🎄 *सरप्राइज!* 🎄\n\n*${myName}* ने आपके लिए एक क्रिसमस कार्ड भेजा है। 🎁\n\nजल्दी नीचे दिए गए लिंक पर क्लिक करें: 👇\n\n${finalLink}\n\n✨ Merry Christmas!`;
+
+            if (navigator.share) {
+                try { await navigator.share({ title: 'Christmas Wish', text: msg }); } 
+                catch (err) {}
+            } else {
+                window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+            }
+        }
+
+        function makeNew() {
+            window.location.href = window.location.href.split('?')[0];
+        }
+    </script>
+</body>
+</html>
